@@ -1,0 +1,57 @@
+:root {
+  --bg: #0a0a0a;
+  --panel: #111214;
+  --text: #f4f4f4;
+  --accent: #e60023;
+  --muted: #c6c6c6;
+  --radius: 10px;
+}
+
+h1{
+  color: var(--accent);
+}
+
+body, html {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid #1c1c1c;
+}
+
+nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+nav a.ship:hover,
+nav a.ship.active {
+  color: var(--accent);
+}
+
+nav a.company:hover,
+nav a.company.active {
+  color: var(--hollowpurp_light); 
+}
+
+nav a.port:hover,
+nav a.port.active {
+  color: var(--skyblue);
+}
+
+nav a.log:hover,
+nav a.log.active {
+  color: var(--neon);
+}
+main {
+  padding: 24px;
+}

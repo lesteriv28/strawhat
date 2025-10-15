@@ -1,0 +1,43 @@
+<section class="ports-page">
+    <header class="page-header">
+        <h2><i class="ri-anchor-line"></i> Port Management</h2>
+        <button class="add-btn" (click)="toggleForm()">
+            <i class="ri-add-line"></i> Add Port
+        </button>
+    </header>
+
+    <!--Add Port Form-->
+    <form *ngIf="showform" class="add-port-form" (ngSubmit)="addPort()">
+        <input type="text" placeholder="Port name" name="name" [(ngModel)]="newPort.name" required />
+        <input type="text" placeholder="Location" name="location" [(ngModel)]="newPort.location"/>
+        <button type="submit" class="save-btn">Save</button>
+    </form>
+
+    <!--Port Table-->
+    <table *ngIf="ports$ | async as ports; else loading">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of ports">
+                <td>{{p.port_id}}</td>
+                <td>{{p.name}}</td>
+                <td>{{p.location || '-'}}</td>
+                <td class="action">
+                    <button class="delete-btn" (click)="deletePort(p.port_id)">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ng-template #loading>
+        <p class="loading">Loading ports...</p>
+    </ng-template>
+</section>

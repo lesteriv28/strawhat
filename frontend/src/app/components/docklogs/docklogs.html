@@ -1,0 +1,86 @@
+<section class="docklogs-page">
+<header class="page-header">
+  <h2><i class="ri-file-list-line"></i> Dock Logs</h2>
+  <button class="add-btn" (click)="toggleForm()">
+    <i class="ri-add-line"></i> {{ showForm ? 'Cancel' : 'Add Log' }}
+  </button>
+</header>
+
+<!-- Add Dock Log Form -->
+<form *ngIf="showForm" class="add-log-form" (ngSubmit)="addDockLog()">
+  <div class="form-field">
+    <label for="ship_id">Ship</label>
+    <select id="ship_id" [(ngModel)]="newLog.ship_id" name="ship_id" required>
+      <option value="" disabled selected>Select Ship</option>
+      <option *ngFor="let s of ships$ | async" [value]="s.ship_id">
+        {{ s.name }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="port_id">Port</label>
+    <select id="port_id" [(ngModel)]="newLog.port_id" name="port_id" required>
+      <option value="" disabled selected>Select Port</option>
+      <option *ngFor="let p of ports$ | async" [value]="p.port_id">
+        {{ p.name }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="arrival_date">Arrival Date</label>
+    <input
+      id="arrival_date"
+      type="date"
+      [(ngModel)]="newLog.arrival_date"
+      name="arrival_date"
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="departure_date">Departure Date</label>
+    <input
+      id="departure_date"
+      type="date"
+      [(ngModel)]="newLog.departure_date"
+      name="departure_date"
+    />
+  </div>
+
+  <button type="submit" class="save-btn">Save</button>
+</form>
+
+
+  <!-- Table -->
+  <ng-container *ngIf="docklogs$ | async as logs; else loading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ship</th>
+          <th>Port</th>
+          <th>Arrival</th>
+          <th>Departure</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of logs">
+          <td>{{ log.log_id }}</td>
+          <td>{{ log.ship }}</td>
+          <td>{{ log.port }}</td>
+          <td>{{ log.arrival_date || '—' }}</td>
+          <td>{{ log.departure_date || '—' }}</td>
+          <td class="actions">
+            <button class="delete-btn" (click)="deleteDockLog(log.log_id)">
+              <i class="ri-delete-bin-line"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-template #loading>Loading dock logs...</ng-template>
+</section>

@@ -1,0 +1,120 @@
+.ports-page{
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    color: var(--text);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-header h2{
+  font-size: 1.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--skyblue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-port-form{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    background: var(--panel);
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+.add-port-form input{
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: #fff;
+}
+
+.add-port-form button{
+    background-color: #03e9f4;
+    color: #000;
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.save-btn {
+  background: var(--skyblue);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: var(--skyblue_light);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+th {
+  background: #161616;
+  color: var(--skyblue);
+  text-align: left;
+}
+
+.add-btn {
+  background: var(--skyblue);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background: var(--skyblue_light);
+}
+
+tbody tr:hover {
+  background: #141414;
+}
+
+.loading {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+.actions{
+  text-align: right;
+}
+
+.delete-btn{
+  background: none;
+  border:none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s ease;
+}
+
+.delete-btn:hover{
+  color: #ff6666;
+}

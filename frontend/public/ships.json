@@ -1,0 +1,5 @@
+[
+  {"shipId": 1, "name": "Poseidon", "status":"Docked", "company": "Oceanic Ltd"},
+  {"shipId": 2, "name": "Neptune", "status": "At Sea", "company": "BlueWave"},
+  {"shipId": 3, "name": "Orion", "status": "Under Maintenance", "company": "RedMarine"}
+]

@@ -1,0 +1,70 @@
+<section class="ships-page">
+  <header class="page-header">
+    <h2><i class="ri-ship-line"></i> Fleet Overview</h2>
+    <button class="add-btn" (click)="toggleForm()">
+      <i class="ri-add-line"></i> Add Ship
+    </button>
+  </header>
+
+  <!-- Add Ship Form -->
+  <form *ngIf="showForm" class="add-ship-form" (ngSubmit)="addShip()">
+    <input
+      type="text"
+      placeholder="Ship name"
+      [(ngModel)]="newShip.name"
+      name="name"
+      required
+    />
+    <select [(ngModel)]="newShip.status" name="status" required>
+      <option>Docked</option>
+      <option>At Sea</option>
+      <option>Under Maintenance</option>
+    </select>
+
+    <select [(ngModel)]="newShip.company_id" name="company_id">
+      <option value="">No Company</option>
+      <option *ngFor="let c of (companies$ | async)" [value]="c.company_id">{{c.name}}</option>
+    </select>
+    <button type="submit" class="save-btn">Save</button>
+  </form>
+
+  <div class="ships-card">
+    <table *ngIf="ships$ | async as ships; else loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Company</th>
+          <th></th> <!--actions-->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of ships">
+          <td>{{ s.ship_id }}</td>
+          <td>{{ s.name }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                docked: s.status === 'Docked',
+                sea: s.status === 'At Sea',
+                maintenance: s.status === 'Under Maintenance'
+              }"
+              >{{ s.status }}</span
+            >
+          </td>
+          <td>{{ s.company || '—' }}</td>
+          <td class="actions">
+            <button class="delete-btn" (click)="deleteShip(s.ship_id)">
+              <i class="ri-delete-bin-line"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #loading>
+      <p class="loading">Loading ships...</p>
+    </ng-template>
+  </div>
+</section>

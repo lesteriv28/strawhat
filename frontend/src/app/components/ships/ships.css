@@ -1,0 +1,156 @@
+.ships-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: var(--text);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-header h2 {
+  font-size: 1.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background: var(--accent_light);
+}
+
+/* Table container */
+.ships-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+th {
+  background: #161616;
+  color: var(--accent);
+  text-align: left;
+}
+
+tbody tr:hover {
+  background: #141414;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge.docked {
+  background: #00990033;
+  color: #00cc00;
+}
+
+.badge.sea {
+  background: #0055ff33;
+  color: #4d9fff;
+}
+
+.badge.maintenance {
+  background: #ff660033;
+  color: #ff6633;
+}
+
+.loading {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+
+.add-ship-form {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  background: var(--panel);
+  padding: 1rem;
+  border-radius: var(--radius);
+}
+
+.add-ship-form input,
+.add-ship-form select {
+  flex: 1;
+  background: #0f0f0f;
+  border: 1px solid #222;
+  color: var(--text);
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.save-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: var(--accent_light);
+}
+
+.add-ship-form{
+  background: #0f0f0f;
+  border: 1px solid #222;
+  color: var(--text);
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.actions{
+  text-align: right;
+}
+
+.delete-btn{
+  background: none;
+  border:none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.2s ease;
+}
+
+.delete-btn:hover{
+  color: #ff6666;
+}

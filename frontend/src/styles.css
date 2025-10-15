@@ -1,0 +1,35 @@
+:root {
+  --bg: #0a0a0a;
+  --panel: #111214;
+  --text: #f4f4f4;
+  --muted: #c6c6c6;
+  --accent: #e60023;
+  --accent_light: #ff3131;
+  --skyblue: #03e9f4;
+  --skyblue_light: #97d8b2;
+  --hollowpurp: #564A94;
+  --hollowpurp_light: #9B8AB4;
+  --neon: #2cff05;
+  --neon_light: #45cc2d;
+  --radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #222;
+}
+
+th {
+  background: #161616;
+  color: var(--accent);
+  text-align: left;
+}

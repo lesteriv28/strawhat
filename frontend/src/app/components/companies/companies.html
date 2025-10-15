@@ -1,0 +1,44 @@
+<section class="companies-page">
+  <header class="page-header">
+    <h2><i class="ri-building-line"></i> Companies</h2>
+    <button class="add-btn" (click)="toggleForm()">
+      <i class="ri-add-line"></i> Add Company
+    </button>
+  </header>
+
+  <!-- Add Company Form -->
+  <form *ngIf="showForm" class="add-company-form" (ngSubmit)="addCompany()">
+    <input type="text" placeholder="Company name" [(ngModel)]="newCompany.name" name="name" required />
+    <input type="text" placeholder="Contact info" [(ngModel)]="newCompany.contact_info" name="contact_info" />
+    <button type="submit" class="save-btn">Save</button>
+  </form>
+
+  <div class="companies-card">
+    <table *ngIf="companies$ | async as companies; else loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact Info</th>
+          <th></th> <!--actions-->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of companies">
+          <td>{{ c.company_id }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.contact_info || '—' }}</td>
+          <td class="actions">
+            <button class="delete-btn" (click)="deleteCompany(c.company_id)">
+              <i class="ri-delete-bin-line"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #loading>
+      <p class="loading">Loading companies...</p>
+    </ng-template>
+  </div>
+</section>
