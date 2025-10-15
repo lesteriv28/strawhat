@@ -1,0 +1,35 @@
+<section class="dashboard">
+  <div class="dashboard-grid">
+    <app-card hoverColor="var(--accent)" (click)="goTo('ships')">
+      <div class="card-content">
+        <i class="ri-ship-line"></i>
+        <h2>Ships</h2>
+        <p>Manage your fleet and vessel statuses.</p>
+      </div>
+    </app-card>
+
+    <app-card hoverColor="var(--hollowpurp)" (click)="goTo('companies')">
+      <div class="card-content">
+        <i class="ri-building-4-line"></i>
+        <h2>Companies</h2>
+        <p>View shipping companies and contact info.</p>
+      </div>
+    </app-card>
+
+    <app-card hoverColor="var(--skyblue)" (click)="goTo('ports')">
+      <div class="card-content">
+        <i class="ri-map-pin-line"></i>
+        <h2>Ports</h2>
+        <p>Maintain port details and locations.</p>
+      </div>
+    </app-card>
+
+    <app-card hoverColor="var(--neon)" (click)="goTo('logs')">
+      <div class="card-content">
+        <i class="ri-article-line"></i>
+        <h2>Dock Logs</h2>
+        <p>Track ship arrivals and departures.</p>
+      </div>
+    </app-card>
+  </div>
+</section>

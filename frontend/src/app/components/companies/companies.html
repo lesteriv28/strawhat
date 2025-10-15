@@ -6,7 +6,7 @@
     </button>
   </header>
 
-  <!-- Add Company Form -->
+  <!-- Company Form -->
   <form *ngIf="showForm" class="add-company-form" (ngSubmit)="addCompany()">
     <input type="text" placeholder="Company name" [(ngModel)]="newCompany.name" name="name" required />
     <input type="text" placeholder="Contact info" [(ngModel)]="newCompany.contact_info" name="contact_info" />

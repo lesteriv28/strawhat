@@ -13,6 +13,29 @@
   --neon_light: #45cc2d;
   --radius: 12px;
 }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background-color: var(--bg);
+}
+
+
+.dashboard {
+  flex: 1;
+  background: var(--bg);
+}
+
 
 table {
   width: 100%;

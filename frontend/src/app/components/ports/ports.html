@@ -6,7 +6,7 @@
         </button>
     </header>
 
-    <!--Add Port Form-->
+    <!--Port Form-->
     <form *ngIf="showform" class="add-port-form" (ngSubmit)="addPort()">
         <input type="text" placeholder="Port name" name="name" [(ngModel)]="newPort.name" required />
         <input type="text" placeholder="Location" name="location" [(ngModel)]="newPort.location"/>

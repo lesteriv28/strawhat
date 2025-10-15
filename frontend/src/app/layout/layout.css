@@ -16,6 +16,7 @@ body, html {
   background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, sans-serif;
+  
 }
 
 header {
@@ -25,6 +26,10 @@ header {
   padding: 12px 24px;
   background: var(--panel);
   border-bottom: 1px solid #1c1c1c;
+}
+
+nav{
+  font-size: 1.3rem;
 }
 
 nav a {
@@ -54,4 +59,14 @@ nav a.log.active {
 }
 main {
   padding: 24px;
+}
+
+header .brand {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+header .brand:hover {
+  color: var(--neon_light, --skyblue);
 }

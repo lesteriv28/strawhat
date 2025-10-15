@@ -1,0 +1,106 @@
+:root {
+  --surface: #111214; 
+}
+
+.dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg);
+  min-height: calc(100vh - 80px);
+  padding: 4rem 2rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  padding: 3rem 2rem;
+  transition: background 0.3s ease;
+}
+
+.app-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.app-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app-card:hover::before {
+  border-color: var(--hover-color, var(--accent));
+  box-shadow: 0 0 20px var(--hover-color, var(--accent));
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+}
+
+.card-content i {
+  font-size: 2.5rem;
+  color: var(--hover-color, var(--accent));
+  margin-bottom: 0.4rem;
+}
+
+.card-content h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--hover-color, var(--accent));
+  letter-spacing: 0.02em;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 240px;
+  line-height: 1.5;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.app-card:nth-child(1) { animation-delay: 0.05s; }
+.app-card:nth-child(2) { animation-delay: 0.1s; }
+.app-card:nth-child(3) { animation-delay: 0.15s; }
+.app-card:nth-child(4) { animation-delay: 0.2s; }
