@@ -1,161 +1,188 @@
-# 🏴‍☠️ StrawHat — Maritime Fleet Management (Angular + Node + SQLite)
+# 🏴‍☠️ StrawHat — Maritime Fleet Management (Angular 20 + Node/Express + SQLite)
 
-A proof-of-concept **maritime operations management** platform built with  
-**Angular 20** on the frontend and **Node.js (Express + better-sqlite3)** on the backend.  
+A proof‑of‑concept **maritime operations** dashboard:
+- **Frontend:** Angular 20 (standalone components, template‑driven forms)
+- **Backend:** Node.js (Express) with **better‑sqlite3** (embedded SQL)
+- **DB:** SQLite (relational; FK relationships between Ships, Companies, Ports, DockLogs)
 
-This project demonstrates CRUD operations, reactive data handling, and a simple, cohesive UI — designed for clarity and consistency between ships, companies, ports, and dock logs.
-
----
-
-## Project Overview
-
-**StrawHat** simulates a lightweight fleet management dashboard.  
-Users can manage:
-- **Ships** — track vessel name, status, and assigned company.  
-- **Companies** — add or remove registered shipping companies.  
-- **Ports** — manage port locations.  
-- **Dock Logs** — record ship arrivals and departures at ports.
-
-Each section integrates with the backend through RESTful endpoints and is displayed via Angular standalone components, styled for a cohesive dashboard experience.
+The app demonstrates end‑to‑end CRUD, reactive UI refresh, and a clean dark UI with color‑coded sections.
 
 ---
 
-## Tech Stack
+## 🚀 Features
 
-| Layer | Technology | Purpose |
-|-------|-------------|----------|
-| **Frontend** | Angular 20 (standalone components) | UI and routing |
-| **Backend** | Node.js + Express | REST API |
-| **Database** | better-sqlite3 | Embedded SQL storage |
-| **Language** | TypeScript (frontend + backend) | Static typing and consistency |
-| **Styling** | CSS3 variables, grid layout | Consistent themed UI |
-| **Dev Tools** | Nodemon / npm scripts | Auto-reload and local dev |
+- **Ships:** list, add, delete; assign to a company; status (Docked / At Sea / Maintenance)
+- **Companies:** list, add, delete; contact info
+- **Ports:** list, add, delete; location
+- **Dock Logs:** list, add, delete; joins Ship + Port; arrival/departure dates
+- **Home Dashboard (/home):** 4 clickable cards (Ships, Companies, Ports, Dock Logs) with hover glow
+- **Reactive updates:** UI refreshes after mutations via `BehaviorSubject` pattern
+- **Modern Angular:** standalone components, `HttpClient`, `FormsModule`, `| async`
 
 ---
 
-## Folder Structure
+## 📂 Monorepo Layout
 
 ```
 strawhat/
-├── backend/
-│   ├── server.js          # Express backend (API + DB init)
-│   ├── db/schema.sql      # SQLite schema for tables
-│   └── package.json
-│
-└── frontend/
-    ├── src/
-    │   ├── app/
-    │   │   ├── components/
-    │   │   │   ├── ships/
-    │   │   │   ├── companies/
-    │   │   │   ├── ports/
-    │   │   │   └── docklogs/
-    │   │   ├── services/
-    │   │   ├── layout/
-    │   │   └── ui/
-    │   └── styles.css
-    └── package.json
+├─ backend/
+│  ├─ server.js           # Express API + SQLite init (better-sqlite3)
+│  ├─ db/
+│  │  └─ schema.sql       # Relational schema (Company, Ship, Port, DockLog)
+│  └─ package.json
+└─ frontend/
+   ├─ src/
+   │  ├─ app/
+   │  │  ├─ components/
+   │  │  │  ├─ ships/
+   │  │  │  ├─ companies/
+   │  │  │  ├─ ports/
+   │  │  │  └─ docklogs/
+   │  │  ├─ services/
+   │  │  ├─ layout/
+   │  │  └─ ui/           # app-card (dashboard card wrapper)
+   │  ├─ main.ts / index.html / styles.css
+   └─ package.json
 ```
 
 ---
 
-## Installation & Setup
+## ⚙️ Getting Started
 
-### Backend
-
+### 1) Backend (Node/Express + SQLite)
 ```bash
 cd backend
-npm install
-npm start
+npm install          # installs express, cors, better-sqlite3, nodemon (dev)
+npm start            # runs server on http://localhost:3000
 ```
+- On first run, `server.js` creates `maritime.db` if missing and executes `db/schema.sql`.
+- CORS is enabled for `http://localhost:4200` (Angular dev server).
+- Optional demo data: `GET http://localhost:3000/api/seed`.
 
-This will:
-- Install `express`, `cors`, and `better-sqlite3`.
-- Initialize `maritime.db` using `/db/schema.sql`.
-- Start the server on **http://localhost:3000**.
-
-> The backend automatically seeds initial demo data when `/api/seed` is accessed.
-
----
-
-### Frontend
+### 2) Frontend (Angular 20)
+Use the **Angular CLI** to serve the app. Use your preferred package manager to install deps **(pnpm / yarn / npm)**. Examples:
 
 ```bash
 cd frontend
+# choose ONE of the following based on your environment:
+pnpm install
+# or
+yarn install
+# or
 npm install
+
+# serve with Angular CLI
+ng serve            # runs on http://localhost:4200
+```
+> If `ng` is not found, install the CLI globally: `npm i -g @angular/cli` or use `pnpm dlx ng serve` / `npx ng serve`.
+
+---
+
+## 🔌 REST API (Backend)
+
+| Method | Endpoint              | Purpose                              |
+|-------:|-----------------------|--------------------------------------|
+| GET    | `/api/ships`          | List ships (joined with company)     |
+| POST   | `/api/ships`          | Add a ship                           |
+| DELETE | `/api/ships/:id`      | Delete a ship                        |
+| GET    | `/api/companies`      | List companies                       |
+| POST   | `/api/companies`      | Add a company                        |
+| DELETE | `/api/companies/:id`  | Delete a company                     |
+| GET    | `/api/ports`          | List ports                           |
+| POST   | `/api/ports`          | Add a port                           |
+| DELETE | `/api/ports/:id`      | Delete a port                        |
+| GET    | `/api/docklogs`       | List dock logs (join Ship + Port)    |
+| POST   | `/api/docklogs`       | Add a dock log                       |
+| DELETE | `/api/docklogs/:id`   | Delete a dock log                    |
+
+**Notes**
+- SQL is executed via `better-sqlite3`:
+  - `.prepare(sql).all()` → SELECT (returns rows)
+  - `.prepare(sql).run(params...)` → INSERT/DELETE/UPDATE (returns metadata)
+- Schema uses AUTOINCREMENT integer PKs and FKs between entities.
+
+---
+
+## 🧠 Frontend Architecture (Angular 20)
+
+- **Routing:** `/home`, `/ships`, `/companies`, `/ports`, `/docklogs`
+- **Services:** `HttpClient` wrappers per entity (no UI logic inside)
+- **Components:** one per entity; each owns a `BehaviorSubject<T[]>` for list state
+- **Forms:** template‑driven (`FormsModule`) with minimal inline validation & disabled Save
+- **UI:** dark theme via CSS variables; reusable `<app-card [hoverColor]>` on Home
+
+**Example pattern (Ships):**
+- `ships.ts` → loads list on `ngOnInit()`, toggles form, calls service
+- `ship.service.ts` → `getShips()` / `addShip()` / `deleteShip()`
+- Template → `*ngFor` to render table, `[(ngModel)]` for inputs, `| async` to read streams
+
+---
+
+## 🧪 Troubleshooting
+
+**Frontend shows “Cannot GET /assets/.../ships.json”**  
+→ The app uses the backend API, not a local JSON. Ensure calls point to `http://localhost:3000/api/...` and backend is running.
+
+**CORS errors**  
+→ Backend `server.js` must allow `origin: "http://localhost:4200"`. Restart backend after changes.
+
+**Nothing appears in a table after adding**  
+→ Confirm POST succeeds (check devtools Network). The component calls `loadX()` after POST to refresh the `BehaviorSubject` list.
+
+**Nodemon not found**  
+```bash
+cd backend && npm install
 npm start
 ```
+This installs local `nodemon` and runs it via the `start` script.
 
-This will:
-- Start Angular’s dev server on **http://localhost:4200**.
-- Automatically connect to the backend’s REST API.
-
----
-
-## Core Features
-
-### Ships
-- View, add, and delete ships.
-- Assign company and status (Docked, At Sea, Under Maintenance).
-- Dynamic refresh via `BehaviorSubject` for real-time UI updates.
-
-### Companies
-- Manage shipping companies (name + contact info).
-- Inline form with validation and live table updates.
-
-### Ports
-- Add or remove port locations.
-- Automatically refresh list after operations.
-
-### Dock Logs
-- Record ship arrival/departure times.
-- Join operations with ships and ports.
-- Reactive table updates after creation.
+**Angular CLI not found**  
+Install globally (`npm i -g @angular/cli`) or run with `npx ng serve` / `pnpm dlx ng serve` / `yarn dlx ng serve`.
 
 ---
 
-## API Endpoints
+## 🗺️ Schema Overview (ER)
 
-| Method | Endpoint | Description |
-|---------|-----------|-------------|
-| **GET** | `/api/ships` | Fetch all ships |
-| **POST** | `/api/ships` | Add new ship |
-| **DELETE** | `/api/ships/:id` | Delete ship by ID |
-| **GET** | `/api/companies` | Fetch all companies |
-| **POST** | `/api/companies` | Add new company |
-| **DELETE** | `/api/companies/:id` | Delete company |
-| **GET** | `/api/ports` | Fetch all ports |
-| **POST** | `/api/ports` | Add new port |
-| **DELETE** | `/api/ports/:id` | Delete port |
-| **GET** | `/api/docklogs` | Fetch all dock logs |
-| **POST** | `/api/docklogs` | Add new dock log |
+```
+Company (company_id PK)
+    └──< Ship (ship_id PK, company_id FK → Company.company_id)
+Port (port_id PK)
+    └──< DockLog (log_id PK, ship_id FK → Ship.ship_id, port_id FK → Port.port_id)
+```
 
----
-
-## Development Notes
-
-- **BehaviorSubject** is used in each Angular component for immediate UI updates without reloading.
-- Forms use `FormsModule` and minimal inline validation for simplicity.
-- The SQLite schema auto-initializes if missing — ensuring consistent startup.
-- CORS enabled between `localhost:4200` (Angular) and `localhost:3000` (Express).
+- Example join (used in API):
+```sql
+SELECT l.log_id, s.name AS ship, p.name AS port, l.arrival_date, l.departure_date
+FROM DockLog l
+JOIN Ship s  ON l.ship_id = s.ship_id
+JOIN Port p  ON l.port_id  = p.port_id;
+```
 
 ---
 
-## Future Improvements
+## 📦 Scripts
 
-- Inline editing for existing entries.
-- Pagination for large data sets.
-- User authentication (JWT).
-- Persistent filtering and search.
-- Improved UI polish and animations inspired by [josuegarza.dev](https://josuegarza.dev).
+**Backend**
+- `npm start` → dev server with nodemon (http://localhost:3000)
 
----
+**Frontend**
+- `ng serve` → dev server (http://localhost:4200)
+- `ng build` → production build to `dist/`
 
-## Author
-
-**Lester Ivan Pino Barragan**  
-[🌐 lesterpino.dev](https://lesterpino.dev) | [GitHub @lesteriv28](https://github.com/lesteriv28)
+> Use your package manager of choice (pnpm / yarn / npm) for dependency installation in `frontend/`.
 
 ---
 
-> _Built as a full-stack proof of concept blending embedded-style clarity with modern frontend UX._
+## 📌 Notes
+
+- Uses **standalone components** (Angular ≥15) — no `NgModule` boilerplate.
+- Consistent CRUD pattern across all entities for maintainability.
+- CSS variables for module colors: `--accent` (Ships), `--hollowpurp` (Companies), `--skyblue` (Ports), `--neon` (Dock Logs).
+
+---
+
+## 👤 Author
+
+**Lester Ivan Pino Barragan**
+Website: https://lesterpino.dev
+GitHub:  https://github.com/lesteriv28
